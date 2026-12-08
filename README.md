@@ -38,8 +38,11 @@ self-driving-lab-for-coacervate-property-optimization/
 │   └── hartmann3d_lhs_noise10.csv
 │
 ├── experiment_tests/              # Additional analyses (SI of the paper)
-│   └── strategies_comparison/    # Sensitivity of the different AL strategies
-│                                 # on the mean diameter dataset
+│   ├── strategies_comparison/    # Sensitivity of the different AL strategies
+│   │                             # on the mean diameter dataset
+│   └── indepth_diameter_tests/   # Per-cycle model quality, noise ceiling and
+│                                 # variable relevance of the real mean diameter
+│                                 # campaigns (see its README for data provenance)
 │
 ├── insilico_al/                   # Output directory for experiment results
 │                                  # (created automatically during runs)

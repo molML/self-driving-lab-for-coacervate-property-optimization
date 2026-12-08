@@ -1,0 +1,7 @@
+# Raw campaign data is not versioned: see README.md "Data provenance"
+data/*/
+!data/.gitkeep
+
+# Large / regenerable outputs (see README.md "Reproducing")
+figures/**/*.svg
+analysis/**/gt_model.pkl

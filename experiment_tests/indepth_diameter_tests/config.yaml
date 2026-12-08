@@ -1,0 +1,111 @@
+# =============================================================================
+# In-depth analysis of the SDL campaigns — pipeline configuration
+# =============================================================================
+# One block per optimization modality (the measured property being optimized).
+# Each modality builds a ground truth (GT) from its families + replicates, fits
+# a GPR surrogate on it, then computes per-cycle RMSE / R2 for every replicate.
+#
+# FAMILIES = groups of experiment campaigns. Only the replicate directories
+# listed under each family's `dirs` are used; excluded replicates are commented
+# out. The replicate label is parsed from the trailing `_R<number>` of the name.
+#
+# gt_scope:
+#   pooled      (default) ONE GT over all families + replicates; each family is
+#               an averaged line in the plots.
+#   per_family  ONE GT PER family, each family scored against its own GT.
+#
+# A family may override `coord_cols` / `target_col`; otherwise it inherits the
+# modality-level values.
+#
+# Directory names are basenames relative to data/<modality>/ (where
+# pull_experiments.sh puts them). `python inspect_pull.py --modality <name>`
+# lists the discovered directories and the available CSV columns.
+# =============================================================================
+
+modalities:
+
+  diameter:
+    # Column in each experiment's dataset/<exp>.csv holding the measured value.
+    target_col: "Mean_Diameter"
+    # Mean_Diameter is recorded in pixels; it is multiplied by target_scale on
+    # ingestion, so every output (GT, metrics, figures) is in target_unit.
+    target_scale: 0.10833            # micrometres per pixel
+    target_unit: "µm"
+    # Objects below this size are not classified as coacervates, so the
+    # response is either 0 ("no coacervate found") or >= threshold, i.e. the
+    # data is left-censored. Used for plotting and for the censored-point
+    # statistics. The detection cutoff of the image analysis is 1.93 µm; 2.0
+    # is used as the plotting threshold.
+    detection_threshold: 2.0
+    # Design-space coordinates (2D, 6561 points, identical across replicates).
+    coord_cols:
+      - "Conc_AP_Lys_100_2_(mM)"
+      - "Conc_AP_Asp_100_2_(mM)"
+    gt_scope: pooled
+    # Fit the GT surrogate in log10 space (disabled automatically if any
+    # value <= 0).
+    log_transform: true
+    # Design-space reference directory; defaults to the first dir of the first
+    # family.
+    design_space_ref: null
+    families:
+      # Family KEY = machine name (used for analysis/ subfolders and the
+      # `family` column of cycle_metrics.csv); `label` = display name in figures.
+      general:
+        label: 'Optimization'
+        dirs:
+          # - "RoboLab065_Lys100_Asp100_OptimizeDiameter_R1"
+          # - "RoboLab065_Lys100_Asp100_OptimizeDiameter_R2"
+          # - "RoboLab065_Lys100_Asp100_OptimizeDiameter_R3"
+          - "RoboLab065_Lys100_Asp100_OptimizeDiameter_R4"
+          - "RoboLab065_Lys100_Asp100_OptimizeDiameter_R5"
+          - "RoboLab065_Lys100_Asp100_OptimizeDiameter_R6"
+      target_3um:
+        label: 'Target opti 3 $\mu$m'
+        dirs:
+          - "RoboLab074_Lys100_Asp100_OptimizeDiameter_too_3um_R1"
+          - "RoboLab074_Lys100_Asp100_OptimizeDiameter_too_3um_R2"
+          - "RoboLab074_Lys100_Asp100_OptimizeDiameter_too_3um_R3"
+      target_6um:
+        label: 'Target opti 6 $\mu$m'
+        dirs:
+          # - "RoboLab075_Lys100_Asp100_OptimizeDiameter_too_6um_R1"
+          - "RoboLab075_Lys100_Asp100_OptimizeDiameter_too_6um_R2"
+          - "RoboLab075_Lys100_Asp100_OptimizeDiameter_too_6um_R3"
+          - "RoboLab075_Lys100_Asp100_OptimizeDiameter_too_6um_R4"
+          # - "RoboLab075_Lys100_Asp100_OptimizeDiameter_too_6um_R5"
+      target_9um:
+        label: 'Target opti 9 $\mu$m'
+        dirs:
+          - "RoboLab076_Lys100_Asp100_OptimizeDiameter_too_9um_R1"
+          - "RoboLab076_Lys100_Asp100_OptimizeDiameter_too_9um_R2"
+          - "RoboLab076_Lys100_Asp100_OptimizeDiameter_too_9um_R3"
+
+  # ---------------------------------------------------------------------------
+  # Templates for other modalities (not used in this analysis).
+  # ---------------------------------------------------------------------------
+  particles:
+    target_col: "<FILL AFTER PULL>"      # e.g. "Number_of_Particles"
+    coord_cols:
+      - "Conc_AP_Lys_100_2_(mM)"
+      - "Conc_AP_Asp_100_2_(mM)"
+      - "Conc_NaCl_(mM)"
+    gt_scope: per_family                 # one GT per salt
+    log_transform: false
+    design_space_ref: null
+    families:
+      NaCl:
+        dirs: ["RoboLab..._NaCl_R1"]
+      KCl:
+        dirs: ["RoboLab..._KCl_R1"]
+
+  uptake:
+    target_col: "<FILL AFTER PULL>"      # e.g. "Cargo_Uptake"
+    coord_cols:
+      - "Conc_AP_Lys_100_2_(mM)"
+      - "Conc_AP_Asp_100_2_(mM)"
+      - "Conc_NaCl_(mM)"
+    gt_scope: pooled
+    log_transform: false
+    design_space_ref: null
+    families: {}

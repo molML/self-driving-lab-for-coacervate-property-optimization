@@ -1,0 +1,4 @@
+unit,estimator,noise_std,rmse_ceiling,r2_ceiling,detail
+_pooled_,direct,1.7563246397885355,1.7563246397885355,0.6939421446173965,"61 repeated coords, 81 dof"
+_pooled_,gpr,1.6391259349491392,1.6391259349491392,0.7334255104526611,fitted WhiteKernel
+_pooled_,in_sample,1.6101947063203146,1.6101947063203146,0.7427527555501827,surrogate vs sparse GT (optimistic: in-sample)
