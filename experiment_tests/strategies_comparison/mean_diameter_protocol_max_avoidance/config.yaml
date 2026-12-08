@@ -1,0 +1,64 @@
+SEED: 13
+acquisition_parameters:
+- acquisition_mode: expected_improvement
+- acquisition_mode: target_expected_improvement_60
+  epsilon: 10
+  y_target: 60
+- acquisition_mode: maximum_predicted_value
+- acquisition_mode: exploration_mutual_info
+- acquisition_mode: percentage_target_expected_improvement
+  percentage: 70
+- acquisition_mode: random
+acquisition_protocol:
+  stage_1:
+    acquisition_modes:
+    - exploration_mutual_info
+    - expected_improvement
+    - maximum_predicted_value
+    cycles: 2
+    n_points:
+    - 4
+    - 3
+    - 1
+  stage_2:
+    acquisition_modes:
+    - target_expected_improvement_60
+    - expected_improvement
+    - maximum_predicted_value
+    cycles: 8
+    n_points:
+    - 2
+    - 5
+    - 1
+adaptive_refinement: null
+batch_selection:
+  method: highest_landscape
+  method_params:
+    percentile: 95
+    sampling_method: voronoi
+data_scaler: StandardScaler
+experiment_name: Coacervates/mean_diameter_protocol_max_avoidance
+experiment_notes: Benchmarking the mean diameter of coacervates with random sampling
+ground_truth_file: GT_Diameter_Lys100_Asp100_merged_doe_reduced.csv
+ground_truth_parameters: null
+init_batch_size: 8
+init_sampling: random
+landscape_penalization:
+  radius: 0.25
+  strength: 1.0
+ml_model: GPR
+model_parameters:
+  alpha: 1e-10
+  kernel_recipe: MATERN_W
+  log_transform: false
+  n_restarts_optimizer: 50
+  normalize_y: true
+  optimizer: fmin_l_bfgs_b
+  use_gridsearch: false
+n_cycles: 10
+scaler_params: null
+search_space_variables:
+- Conc_AP_Lys_100_2_(mM)
+- Conc_AP_Asp_100_2_(mM)
+target_variables:
+- gpr_pred_Mean_Diameter_mean
