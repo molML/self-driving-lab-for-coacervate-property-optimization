@@ -2,12 +2,15 @@
 
 [![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![ChemRxiv](https://img.shields.io/badge/ChemRxiv-10.26434%2Fchemrxiv.15012687-orange.svg)](https://doi.org/10.26434/chemrxiv.15012687/v1)
 
 A Bayesian optimization framework for autonomous optimization of multicomponent coacervate properties using active learning and Gaussian Process regression.
 
+This repository accompanies the preprint [**Self-Driving Laboratory for the Optimization of Coacervate Morphology and Cargo Partitioning**](https://doi.org/10.26434/chemrxiv.15012687/v1) (ChemRxiv, 2026).
+
 ## Abstract
 
-*[To be filled with publication abstract]*
+Engineering coacervates as functional compartments requires control over both droplet morphology and the molecules they recruit; yet coupled, nonlinear interactions make the required formulations difficult to predict. Here, we present a self-driving laboratory (SDL) that combines automated multi-component formulation, confocal microscopy and quantitative image analysis with Gaussian-process-based optimization to connect desired properties to experimentally accessible formulations. Within predefined campaigns, each set of measurements guides the next experiments, allowing the SDL to identify both optimal properties and extended regions compatible with a requested response. Specifically, the SDL reproducibly maximizes mean droplet diameter and identifies formulations predicted to yield specified mean sizes. Varying electrolyte composition maps changes in particle density, while protein-additive experiments identify formulations that resist wetting in both polypeptide and synthetic polyelectrolyte coacervates. Additionally, the SDL measures cargo in the dense and dilute phases to guide optimization of apparent partitioning, using sample volumes 100-fold smaller than those used for bulk validation. These measurements reveal how favorable formulations depend on cargo charge and multivalency, with enrichment trends supported by independent bulk measurements of selected formulations. These results establish autonomous property optimization as a practical and effective method for engineering coacervate morphology and cargo partitioning.
 
 ## Repository Contents
 
@@ -33,6 +36,10 @@ self-driving-lab-for-coacervate-property-optimization/
 │   ├── coacervate_mean_diameter_maternw_TEST.csv
 │   ├── coacervate_number_of_particles_maternw_TEST.csv
 │   └── hartmann3d_lhs_noise10.csv
+│
+├── experiment_tests/              # Additional analyses (SI of the paper)
+│   └── strategies_comparison/    # Sensitivity of the different AL strategies
+│                                 # on the mean diameter dataset
 │
 ├── insilico_al/                   # Output directory for experiment results
 │                                  # (created automatically during runs)
@@ -161,17 +168,19 @@ To create your own experiment:
 
 ## How to Cite
 
-*[To be filled after publication]*
+If you use this code, please cite the preprint:
+
+> W. van den Hout, Y.H.A. Leurs, A. Gardin, L.J.M. van den Aker, B.G.H. Jansen, R. Lopez-Blanco, J.L.J. van Dongen, F. Grisoni, J.C.M. van Hest, L. Brunsveld. *Self-Driving Laboratory for the Optimization of Coacervate Morphology and Cargo Partitioning.* ChemRxiv (2026). DOI: [10.26434/chemrxiv.15012687/v1](https://doi.org/10.26434/chemrxiv.15012687/v1)
 
 ```bibtex
-@article{your_citation_key,
-  title={Self-Driving Laboratory for Multicomponent Coacervate Property Optimization},
-  author={Your Name},
-  journal={Journal Name},
+@article{vandenhout2026sdl,
+  title={Self-Driving Laboratory for the Optimization of Coacervate Morphology and Cargo Partitioning},
+  author={van den Hout, W. and Leurs, Y. H. A. and Gardin, A. and van den Aker, L. J. M. and Jansen, B. G. H. and Lopez-Blanco, R. and van Dongen, J. L. J. and Grisoni, F. and van Hest, J. C. M. and Brunsveld, L.},
+  journal={ChemRxiv},
   year={2026},
-  volume={XX},
-  pages={XXX-XXX},
-  doi={XX.XXXX/XXXXXX}
+  doi={10.26434/chemrxiv.15012687/v1},
+  url={https://doi.org/10.26434/chemrxiv.15012687/v1},
+  note={Preprint}
 }
 ```
 
