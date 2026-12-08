@@ -1,0 +1,42 @@
+{
+    "cycle": 3,
+    "sampling_mode": "voronoi",
+    "n_points": 8,
+    "acquisition_params": [
+        {
+            "acquisition_mode": "expected_improvement",
+            "n_points": 2
+        },
+        {
+            "acquisition_mode": "target_expected_improvement_60",
+            "y_target": 60,
+            "epsilon": 10,
+            "n_points": 3
+        },
+        {
+            "acquisition_mode": "exploration_mutual_info",
+            "n_points": 3
+        }
+    ],
+    "screened_indexes": [
+        4842,
+        3705,
+        5368,
+        5308,
+        6373,
+        5186,
+        2085,
+        1385
+    ],
+    "candidates_df_shape": [
+        6537,
+        2
+    ],
+    "train_df_shape": [
+        24,
+        3
+    ],
+    "y_best": 96,
+    "nll": -20.470905414663036,
+    "model_params": "GPR(log_transform=False, gridsearch=False, kernel=1.05**2 * Matern(length_scale=0.946, nu=2.5) + WhiteKernel(noise_level=0.000565), trained=True)"
+}

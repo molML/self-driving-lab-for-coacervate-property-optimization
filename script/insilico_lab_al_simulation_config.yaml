@@ -1,19 +1,19 @@
 # ------------------------------------------------------------------------------
 # Configuration file for Active Learning Regressor experiments
 # ------------------------------------------------------------------------------
-experiment_name: "test_coacervate_optimization_maternw_number_of_particles"
+experiment_name: "test_coacervate_optimization_maternw_mean_diameter"
 experiment_notes: "Test notes."
 
 # --------------------------------------------------------------
 # Ground truth data configuration
-ground_truth_file: "coacervate_number_of_particles_maternw_TEST.csv"
+ground_truth_file: "coacervate_mean_diameter_maternw_TEST.csv"
 experiment_evidence:
 search_space_variables:
   - "x1"
   - "x2"
 
 target_variables:
-  - "Number_of_Particles"
+  - "Mean_Diameter"
 
 # --------------------------------------------------------------
 # Data scaling configuration
@@ -22,9 +22,9 @@ scaler_params: null
 
 # --------------------------------------------------------------
 # Cycles parameters
-n_cycles: 3
+n_cycles: 20
 init_batch_size: 8
-init_sampling: "random"
+init_sampling: "fps"
 
 # --------------------------------------------------------------
 # ML model configuration
@@ -44,12 +44,12 @@ model_parameters:
 acquisition_parameters:
   - acquisition_mode: "expected_improvement"
 
-  - acquisition_mode: "target_expected_improvement_800"
-    y_target: 800
-    epsilon: 150
+  - acquisition_mode: "target_expected_improvement_60"
+    y_target: 60
+    epsilon: 10
 
   - acquisition_mode: "percentage_target_expected_improvement"
-    percentage: 80
+    percentage: 70
 
   - acquisition_mode: "exploration_mutual_info"
 
@@ -71,12 +71,12 @@ batch_selection:
 # Multi-stage acquisition protocol configuration
 acquisition_protocol:
   stage_1:
-    cycles: 1
+    cycles: 10
     acquisition_modes: ['exploration_mutual_info', 'expected_improvement']
     n_points: [4, 4]  # Number of points to acquire for each mode in stage 1
   stage_2:
-    cycles: 2
-    acquisition_modes: ['exploration_mutual_info', 'expected_improvement']
-    n_points: [2, 6]  # Number of points to acquire for each mode in stage 2
+    cycles: 10
+    acquisition_modes: ['exploration_mutual_info', 'target_expected_improvement_60', 'expected_improvement']
+    n_points: [3, 3, 2]  # Number of points to acquire for each mode in stage 2
 
 

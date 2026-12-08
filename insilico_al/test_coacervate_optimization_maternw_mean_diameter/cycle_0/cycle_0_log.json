@@ -1,0 +1,23 @@
+{
+    "cycle": 0,
+    "init_sampling_mode": "fps",
+    "n_points": 8,
+    "screened_indexes": [
+        4215,
+        80,
+        6558,
+        24,
+        3291,
+        6515,
+        1620,
+        2591
+    ],
+    "candidates_df_shape": [
+        6561,
+        2
+    ],
+    "train_df_shape": [
+        0,
+        2
+    ]
+}
